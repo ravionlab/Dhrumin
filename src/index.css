@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* LIGHT MODE (Restaurant Premium Vibe - Minimalist Black & White) */
+    --background: 0 0% 99%;
+    --foreground: 240 10% 8%;
+
+    --card: 0 0% 99%;
+    --card-foreground: 240 10% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 8%;
+
+    --primary: 240 10% 12%; /* Dark Grey/Black instead of Cyan */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 0 0% 50%; /* Soft neutral grey glow */
+
+    --secondary: 240 8% 96%;
+    --secondary-foreground: 240 5% 15%;
+
+    --muted: 240 8% 96%;
+    --muted-foreground: 240 8% 40%;
+
+    --accent: 240 5% 25%; /* Darker charcoal instead of purple/pink */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 240 8% 90%;
+    --input: 240 8% 90%;
+    --ring: 240 10% 12%; /* Focus ring is black */
+
+    --radius: 1rem;
+    
+    /* Premium design tokens (light mode - no color) */
+    --gradient-primary: linear-gradient(135deg, hsl(0 0% 15%), hsl(0 0% 30%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(240 5% 96%));
+    --shadow-elegant: 0 10px 40px -10px hsl(0 0% 0% / 0.15);
+    --shadow-glow: 0 0 60px hsl(0 0% 0% / 0.08);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* EXACT PREVIOUS DARK MODE COLORS */
+    --background: 240 12% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 195 100% 55%;
+    --primary-foreground: 240 10% 4%;
+    --primary-glow: 195 100% 70%;
+
+    --secondary: 240 8% 18%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 8% 18%;
+    --muted-foreground: 240 8% 70%;
+
+    --accent: 270 85% 68%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 240 8% 22%;
+    --input: 240 8% 22%;
+    --ring: 195 100% 55%;
+    
+    /* Premium design tokens (dark mode) */
+    --gradient-primary: linear-gradient(135deg, hsl(195 100% 55%), hsl(270 85% 68%));
+    --gradient-subtle: linear-gradient(180deg, hsl(240 12% 4%), hsl(240 12% 6%));
+    --shadow-elegant: 0 10px 40px -10px hsl(195 100% 55% / 0.3);
+    --shadow-glow: 0 0 60px hsl(195 100% 70% / 0.25);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-optical-sizing: auto;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
