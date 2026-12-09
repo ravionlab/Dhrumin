@@ -1,0 +1,55 @@
+/*
+  Dark theme. Hand-written: build-css.cjs does not generate this file.
+
+  html[data-theme] is set before the first paint by the inline script in
+  index.html (saved choice → else the device setting), so there is no flash.
+  ThemeToggle.tsx changes it afterwards.
+
+  Only the base tokens change. Every zone in index.css already reads them,
+  so zones keep their roles:
+    light zones   → page      #0B0C10
+    soft zones    → panel     #111318  (research, lab, ask)
+    dark zones    → raised    #181B22  (console, contact, footer)
+  Klein moves to #8A9DFF, which passes AA on all three (6.8:1 or better).
+  Contrast was checked in the session scratchpad (contrast.cjs):
+  ink ≥ 15:1, muted ≥ 6.5:1, signal ≥ 6.8:1 on every surface.
+*/
+
+html:root[data-theme='dark'] {
+  --base-paper: 228 18.5% 5.3%; /* #0B0C10 */
+  --base-panel: 222.9 17.1% 8%; /* #111318 */
+  --base-panel-deep: 222 17.2% 11.4%; /* #181B22 */
+  --base-rule: 222.9 15.6% 17.6%; /* #262A34 */
+  --base-ink: 216 17.2% 94.3%; /* #EEF0F3 */
+  --base-ink-muted: 222.4 9.2% 63.7%; /* #9A9FAB */
+
+  /* "Dark" zones become a raised surface, one step lighter than the page. */
+  --dark-bg: 222 17.2% 11.4%; /* #181B22 */
+  --dark-panel: 223.6 14.7% 14.7%; /* #20232B */
+  --dark-panel-deep: 222.9 15.2% 18%; /* #272B35 */
+  --dark-rule: 224 14% 21%; /* #2E323D */
+  --dark-ink: 220 13% 95.5%; /* #F2F3F5 */
+  --dark-ink-muted: 224 8.9% 66.9%; /* #A3A7B2 */
+
+  --accent-text: 230.3 100% 77.1%; /* #8A9DFF */
+  --accent-on-dark: 230.3 100% 77.1%; /* #8A9DFF */
+
+  color-scheme: dark;
+}
+
+/* The project illustrations are drawn on light paper. Dim them slightly so
+   they don't glare on a dark page. */
+html[data-theme='dark'] .media-art {
+  filter: brightness(0.86) contrast(1.04);
+}
+
+/* Theme switch icon swap: the sun shows in dark mode (click → light), the moon in light mode. */
+.theme-icon-sun {
+  display: none;
+}
+html[data-theme='dark'] .theme-icon-sun {
+  display: block;
+}
+html[data-theme='dark'] .theme-icon-moon {
+  display: none;
+}

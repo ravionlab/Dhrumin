@@ -1,0 +1,214 @@
+/*
+  Motion system. Every animation here has a job — if it doesn't clarify,
+  orient, confirm or connect, it doesn't ship.
+
+  Rules: transform / opacity / clip-path only (no layout), eased, short,
+  content is always readable if an animation never runs, and all of it is
+  off under prefers-reduced-motion.
+*/
+
+:root {
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   1. BOOT SEQUENCE — "the mission comes online"
+   First visit per session only (the hero gets .boot). Title card
+   rises out of a mask, the rest settles in order, telemetry syncs.
+   ───────────────────────────────────────────────────────────── */
+.draw-in {
+  animation: none; /* the accent bar only draws during boot */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .boot .boot-item {
+    animation: boot-rise 620ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+  }
+
+  /* Name: each word slides up out of its own clipping line */
+  .boot .boot-mask {
+    display: block;
+    overflow: hidden;
+    /* Tight display leading would clip ascenders/descenders (the p and y in
+       "Upadhyay"): pad the clip box, then pull the layout back by the same amount. */
+    padding: 0.1em 0 0.18em;
+    margin: -0.1em 0 -0.18em;
+  }
+  .boot .boot-mask > span {
+    display: block;
+    animation: boot-mask 860ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+  }
+
+  .boot .draw-in {
+    transform-origin: left;
+    animation: draw-in 700ms var(--ease-out) 420ms both;
+  }
+
+  /* Telemetry strip: a sync line sweeps across each cell in turn */
+  .boot .boot-cell {
+    position: relative;
+  }
+  .boot .boot-cell::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 2px;
+    background: hsl(var(--signal));
+    transform-origin: left;
+    animation: sync-sweep 900ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 700ms);
+    pointer-events: none;
+  }
+}
+
+@keyframes boot-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes boot-mask {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+@keyframes sync-sweep {
+  0% { transform: scaleX(0); opacity: 1; }
+  65% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. MISSION ELAPSED — scroll progress under the nav (orientation)
+   Pure CSS scroll timeline; hidden where unsupported.
+   ───────────────────────────────────────────────────────────── */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: hsl(var(--signal));
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: progress linear both;
+      animation-timeline: scroll(root block);
+      pointer-events: none;
+    }
+  }
+}
+@keyframes progress {
+  to { transform: scaleX(1); }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. CHAPTERS — sections announce themselves as they arrive
+   Scroll-driven (view timeline). No JS, no parked-at-zero content:
+   where unsupported, everything simply renders in place.
+   ───────────────────────────────────────────────────────────── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Section rule draws left → right: "new chapter" */
+    .reveal-rule {
+      transform-origin: left;
+      animation: reveal-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 15%;
+    }
+    /* Content settles up into place as it enters */
+    .reveal {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    /* Work media opens like a shutter: the reveal *is* the work */
+    .reveal-wipe {
+      animation: reveal-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+    /* Data bars grow from the baseline — finished before they're fully in view */
+    .reveal-bar {
+      transform-origin: left;
+      animation: reveal-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    /* Big closing line rises out of its mask */
+    .reveal-line {
+      animation: reveal-line linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+@keyframes reveal-rule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes reveal-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-wipe {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes reveal-line {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(24px); }
+  to { clip-path: inset(0 0 0 0); transform: none; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. FEEDBACK — the interface acknowledges every press
+   ───────────────────────────────────────────────────────────── */
+.press {
+  transition: transform 120ms var(--ease-out), background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Agent step in progress: a small rotating square — "working" */
+.step-spinner {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  border: 1.5px solid currentColor;
+  border-radius: 1px;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. CONTINUITY — a project opens *from its card*
+   View Transitions: the card's media and title morph into the
+   project page's video and heading. Root cross-fades underneath.
+   ───────────────────────────────────────────────────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(*) {
+  animation-duration: 460ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

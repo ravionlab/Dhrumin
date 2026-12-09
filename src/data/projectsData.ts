@@ -3,6 +3,7 @@
 // ========================================================
 
 import type { ContentBlock } from '@/types/blocks';
+import { researchProjects } from './researchProjects';
 
 // ─── NEW Story structure (matches Notion page body) ─────
 
@@ -27,6 +28,33 @@ export interface ProjectStoryLinks {
   dataset?: string;
 }
 
+/** Forward-looking plan, for projects that are coming soon or still being built. */
+export interface ProjectPlan {
+  /** The research question the project answers */
+  question?: string;
+  /** Environment, data and models */
+  setup?: string[];
+  /** What I'm trying to learn by building it */
+  learning?: string[];
+  /** Hard rules the build follows (safety, security) */
+  rules?: { title: string; items: string[] };
+  /** The way forward, one milestone at a time */
+  roadmap?: { step: string; done_when: string; done?: boolean }[];
+  /** What "done" means, as numbers */
+  success?: string[];
+  /** Papers the project builds on */
+  papers?: { title: string; href: string }[];
+}
+
+/** One dated build-log entry. href = the X / Instagram post or commit it came from. */
+export interface BuildUpdate {
+  /** ISO date, e.g. 2026-12-09 */
+  date: string;
+  text: string;
+  href?: string;
+  source?: 'x' | 'instagram' | 'github' | 'post';
+}
+
 export interface ProjectStory {
   overview: ProjectStoryOverview;
   demo_video?: string;
@@ -43,6 +71,8 @@ export interface ProjectStory {
   quick_facts?: { key: string; value: string }[];
   // Full block renderer output
   contentBlocks?: ContentBlock[];
+  plan?: ProjectPlan;
+  updates?: BuildUpdate[];
 }
 
 // ─── Project interface ──────────────────────────────────
@@ -60,7 +90,7 @@ export interface Project {
   featured: boolean;
   showcase_tag: boolean;
   order: number;
-  status: 'complete' | 'in-progress' | 'private' | 'archived';
+  status: 'complete' | 'in-progress' | 'planned' | 'private' | 'archived';
 
   // Quick Stats
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
@@ -96,6 +126,7 @@ export const DIFFICULTY_CONFIG: Record<string, { color: string; bg: string; bord
 export const STATUS_CONFIG: Record<string, { label: string; color: string }> = {
   complete:      { label: 'Complete',    color: 'text-emerald-400' },
   'in-progress': { label: 'In Progress', color: 'text-amber-400' },
+  planned:       { label: 'Coming soon', color: 'text-muted-foreground' },
   private:       { label: 'Private',     color: 'text-purple-400' },
   archived:      { label: 'Archived',    color: 'text-muted-foreground' },
 };
@@ -103,6 +134,48 @@ export const STATUS_CONFIG: Record<string, { label: string; color: string }> = {
 // ─── PROJECT DATA (fallback when Notion is unreachable) ─
 
 export const projectsData: Project[] = [
+  {
+    // Mirrors the live Notion entry so the site looks the same offline.
+    title: 'Kavach — AI-Powered Civic Infrastructure Platform',
+    slug: 'kavach-ai-powered-civic-infrastructure-platform',
+    tagline: 'An AI that detects potholes from photos — and routes them to repair crews automatically.',
+    phase: 'Phase 9 — Frontier Bonus',
+    algorithm: 'YOLOv8 Transfer Learning · Object Detection · Bounding Box Regression',
+    year: 2026,
+    featured: true,
+    showcase_tag: true,
+    order: -2,
+    status: 'complete',
+    difficulty: 'Advanced',
+    duration: '',
+    role: 'Solo Developer',
+    key_result: 'Shipped with a live demo',
+    links: {
+      github_url: 'https://github.com/dhrumin100/angry_bird',
+      demo_url: 'https://kavachai.netlify.app/',
+      notebook_url: '',
+    },
+    stack: ['Python', 'YOLOv8', 'React', 'Express.js', 'MongoDB', 'Groq API', 'HuggingFace', 'Netlify', 'Render'],
+    dataset: '',
+    tags: ['AI/ML', 'Computer Vision', 'Fine-tuning', 'Edge Deployment'],
+    employer_signal: '',
+    story: {
+      overview: {
+        problem: 'Potholes are reported slowly and inconsistently, so repairs lag behind the damage.',
+        solution: 'A fine-tuned YOLOv8 model detects potholes in street photos; an API and an LLM step route each detection to a repair crew.',
+        best_result: 'Shipped end to end with a live demo',
+        dataset: '',
+        stack: 'Python, YOLOv8, React, Express.js, MongoDB, Groq API, HuggingFace, Netlify, Render',
+        built_in: '',
+      },
+      how_it_works:
+        'End-to-end architecture: frontend → API → AI server → LLM pipeline. The detector is YOLOv8 trained with transfer learning; the API stores reports in MongoDB and hands detections to an LLM step that routes them.',
+      results: [],
+      key_insight:
+        'How to train a real production computer-vision model — not a tutorial, a shipped model.\nHow transfer learning works at the epoch level — what the model is actually doing each pass.\nEnd-to-end AI application architecture: frontend → API → AI server → LLM pipeline.\nInfrastructure decision-making under real constraints (no credit card, no budget).',
+      links: {},
+    },
+  },
   {
     title: 'RAV — Personal AI Research Agent',
     slug: 'rav-personal-ai-research-agent',
@@ -144,83 +217,47 @@ export const projectsData: Project[] = [
     },
   },
   {
-    title: 'Privacy Protection Chatbot',
-    slug: 'privacy-protection-chatbot',
-    tagline: 'Detects and masks sensitive user information across conversations',
-    phase: 'Phase 6 — NLP & Transformers',
-    algorithm: 'BERT / Encoder Models',
-    year: 2025,
-    featured: true,
+    title: 'MLVault — Ask 174 ML Papers from Your Editor',
+    slug: 'mlvault',
+    tagline: 'A research assistant that answers ML questions from 174 papers, citing the section, equation and figure, and runs as a tool inside Claude Code and Cursor.',
+    phase: 'Agentic infrastructure',
+    algorithm: 'Hybrid RAG: vector + BM25 search with reranking',
+    year: 2026,
+    featured: false,
     showcase_tag: true,
     order: 2,
-    status: 'complete',
-    difficulty: 'Intermediate',
-    duration: '3 weeks',
-    role: 'Solo Developer',
-    key_result: '96% PII detection accuracy, <50ms latency',
-    links: { github_url: '', demo_url: '', notebook_url: '' },
-    stack: ['Python', 'NLP', 'Transformers', 'Regex', 'FastAPI', 'spaCy', 'Presidio'],
-    dataset: 'Synthetic PII dataset + real-world anonymized conversations',
-    tags: ['NLP', 'Privacy', 'NER', 'Security'],
-    employer_signal: 'Privacy engineering is critical in enterprise AI. Building PII detection shows production-readiness and security awareness.',
-    story: {
-      overview: {
-        problem: 'Standard regex-based PII detection is fragile — too many false positives or real PII leaking through. Enterprise chatbots need context-aware detection.',
-        solution: 'Three-layer detection: fast regex for obvious patterns, transformer-based NER for context-dependent entities, and confidence calibration combining both signals.',
-        best_result: '96% precision on PII detection across 6 entity types, 2.1% false positive rate',
-        dataset: 'Synthetic PII dataset + real-world anonymized conversations',
-        stack: 'Python, NLP, Transformers, Regex, FastAPI, spaCy, Presidio',
-        built_in: '3 weeks',
-      },
-      how_it_works: 'Built on top of Microsoft Presidio for the base detection engine, extended with custom spaCy NER models trained on domain-specific data. The FastAPI server processes messages in a streaming fashion — PII is detected and masked before the message reaches the LLM backend, ensuring no sensitive data enters the model\'s context window.\n\nHandling multilingual PII detection was the hardest part. Indian phone numbers, Aadhaar card formats, and Hindi names mixed with English text created a combinatorial explosion of edge cases — solved with a language-detection pre-filter routing to language-specific pipelines.',
-      results: [
-        { metric: 'PII Detection Precision', baseline: '~80% (regex only)', my_model: '96%' },
-        { metric: 'False Positive Rate', baseline: '12%', my_model: '2.1%' },
-        { metric: 'Latency (P99)', baseline: '~200ms', my_model: '<50ms' },
-        { metric: 'PII Leaks in 10K tests', baseline: '~50', my_model: '0' },
-      ],
-      key_insight: 'The precision-recall tradeoff in PII detection is asymmetric — a false negative (leaked PII) is 100x worse than a false positive (over-masked text). Always bias toward recall. Regex and ML aren\'t competitors — regex handles the easy 80%, ML handles the hard 20%.',
-      links: {},
-    },
-  },
-  {
-    title: 'ScholarView — Research Analysis Tool',
-    slug: 'scholarview-research-analysis-tool',
-    tagline: 'Scrapes and visualizes AI/ML research trends with interactive charts',
-    phase: 'Phase 6 — NLP & Transformers',
-    algorithm: 'RAG System',
-    year: 2025,
-    featured: true,
-    showcase_tag: true,
-    order: 3,
     status: 'in-progress',
-    difficulty: 'Intermediate',
-    duration: '4 weeks',
-    role: 'Solo Developer',
-    key_result: '10K+ papers indexed from 3 platforms',
+    difficulty: 'Advanced',
+    duration: 'Ongoing',
+    role: 'Solo',
+    key_result: '174 papers · 12,433 indexed chunks · 1,508 figures captioned',
     links: { github_url: '', demo_url: '', notebook_url: '' },
-    stack: ['Python', 'BeautifulSoup', 'Scrapy', 'Transformers', 'Plotly', 'React', 'D3.js'],
-    dataset: 'arXiv, Semantic Scholar, Google Scholar paper metadata',
-    tags: ['NLP', 'Data Viz', 'Web Scraping', 'Research'],
-    employer_signal: 'Shows ability to build research tools — data pipelines, NLP extraction, and interactive visualization.',
+    stack: ['Python', 'marker-pdf', 'Gemini (Vertex AI)', 'Pinecone', 'BM25', 'Supabase Storage', 'MCP', 'Groq'],
+    dataset: '174 ML research papers: transformers, diffusion, RL, robotics, RAG and more',
+    tags: ['RAG', 'MCP', 'Retrieval', 'Research tools'],
+    employer_signal: '',
     story: {
-      overview: {
-        problem: 'AI/ML researchers face information overload — 500+ papers hit arXiv every week. No single dashboard shows what\'s hot, declining, or emerging.',
-        solution: 'A pipeline that scrapes, clusters via NLP topic models, and visualizes temporal research trends as interactive charts.',
-        best_result: '10,000+ papers indexed, 47 research clusters with 89% coherence',
-        dataset: 'arXiv, Semantic Scholar, Google Scholar paper metadata',
-        stack: 'Python, BeautifulSoup, Scrapy, Transformers, Plotly, React, D3.js',
-        built_in: '4 weeks',
-      },
-      how_it_works: 'Three-stage pipeline: (1) Scrapy spiders collect metadata from arXiv, Semantic Scholar, and Google Scholar. (2) A transformer-based topic model extracts research themes from titles and abstracts. (3) A React + Plotly frontend renders interactive time-series charts, citation networks, and topic heatmaps.\n\nGoogle Scholar\'s anti-scraping measures were aggressive — after getting IP-banned three times, implemented rotating proxies, request throttling, and a respectful crawling schedule.',
+      overview: { problem: '', solution: '', best_result: '', dataset: '', stack: '', built_in: '' },
+      problem: `ML students and engineers collect hundreds of papers but have no good way to search across them while they build. Generic "chat with your PDFs" tools lose the equations and figures, which are exactly what you need in the middle of an implementation.`,
+      approach: `MLVault turns a curated library of 174 ML papers into a knowledge base I can query from inside my editor. Ask "which positional encoding should I use?" and it answers from the papers themselves, citing the paper, section, page, equation and figure.`,
+      how_it_works: `Each stage is a separate script that can resume where it stopped.\nParse: marker-pdf turns every PDF into markdown with the LaTeX intact, plus the figure images (run on a Colab T4 GPU).\nChunk: a section-aware splitter keeps text, equations, figures and tables as typed chunks with full metadata.\nCaption: Gemini vision describes all 1,508 figures, and the images are hosted on Supabase Storage.\nIndex: 12,433 chunks embedded with gemini-embedding-001 into Pinecone, next to a BM25 keyword index.\nRetrieve: vector and keyword search run in parallel; the results are merged and reranked down to the top 5.\nAnswer: a teaching-style prompt grounds the answer in those chunks (Gemini, with Groq as the fallback), and an MCP server exposes it as a tool in Claude Code and Cursor.`,
       results: [
-        { metric: 'Papers Indexed', baseline: 'N/A', my_model: '10,000+' },
-        { metric: 'Topic Coherence Score', baseline: 'N/A', my_model: '89%' },
-        { metric: 'Dashboard Load Time', baseline: 'N/A', my_model: '<2s' },
-        { metric: 'Research Clusters', baseline: 'N/A', my_model: '47' },
+        { metric: 'Papers parsed', baseline: '—', my_model: '174' },
+        { metric: 'Chunks indexed', baseline: '—', my_model: '12,433' },
+        { metric: 'Figures captioned', baseline: '—', my_model: '1,508 of 1,508' },
       ],
-      key_insight: 'Web scraping at scale is an engineering problem, not a coding problem — rate limiting, error handling, and data deduplication matter more than the scraping logic itself. TF-IDF still beats transformers for topic extraction when your corpus is large and diverse.',
+      key_insight: `Check an ML package's last release before building on it: the first PDF parser I chose (Nougat) was abandoned and broke against current transformers, so I switched to marker-pdf.\nDerive parsing rules from real output, not from how the PDF looks: equation labels shared a paragraph with their equation block.\nSpot-check output across several papers, not just the one you built against: a figure-caption step silently echoed captions for 173 of 174 papers until I diffed the real output.\nSplit expensive jobs into resumable stages, so a failure at figure 900 doesn't mean starting over.`,
       links: {},
+      plan: {
+        roadmap: [
+          { step: 'Parse, chunk and caption all 174 papers', done_when: '1,508 of 1,508 figures captioned', done: true },
+          { step: 'Embed and index', done_when: '12,433 chunks in Pinecone, plus a BM25 index', done: true },
+          { step: 'Hybrid retrieval, answer synthesis and the MCP server', done_when: 'Answering inside Claude Code', done: true },
+          { step: 'An evaluation set of 20 hand-labelled questions', done_when: 'Top-3 retrieval accuracy measured (target: 85%+)' },
+          { step: 'Add the papers my research program needs', done_when: "Ilya Sutskever's list and every project's papers indexed" },
+        ],
+      },
+      updates: [],
     },
   },
   {
@@ -265,8 +302,8 @@ export const projectsData: Project[] = [
     },
   },
   {
-    title: 'MailMind — AI Email Assistant',
-    slug: 'mailmind-ai-email-assistant',
+    title: 'Voice-Enabled Email Assistant',
+    slug: 'voice-email-assistant',
     tagline: 'Voice-enabled assistant for automated emails, reminders, and scheduling',
     phase: 'Phase 8 — LLM Architecture & Frontier',
     algorithm: 'LLM Agent with Tools',
@@ -303,6 +340,7 @@ export const projectsData: Project[] = [
       links: {},
     },
   },
+  ...researchProjects,
 ];
 
 // ─── HELPERS ────────────────────────────────────────────────────

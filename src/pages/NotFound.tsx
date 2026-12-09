@@ -1,24 +1,19 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from 'react-router-dom';
+import PageShell from '@/components/site/PageShell';
+import { Container } from '@/components/site/Layout';
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
+const NotFound = () => (
+  <PageShell>
+    <Container className="flex flex-col gap-6 py-24 md:py-32">
+      <span className="label">404</span>
+      <h1 className="display leading-[1.08] text-[32px] md:text-[44px]">Nothing lives at this address.</h1>
+      <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[14px]">
+        <Link to="/" className="link">← Home</Link>
+        <Link to="/projects" className="link">Projects</Link>
+        <Link to="/research" className="link">Research</Link>
       </div>
-    </div>
-  );
-};
+    </Container>
+  </PageShell>
+);
 
 export default NotFound;

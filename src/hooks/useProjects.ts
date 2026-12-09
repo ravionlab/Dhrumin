@@ -11,6 +11,8 @@ import {
   type ProjectStoryOverview,
   type ProjectResultRow,
   type ProjectStoryLinks,
+  type ProjectPlan,
+  type BuildUpdate,
 } from '@/data/projectsData';
 import type { ContentBlock } from '@/types/blocks';
 
@@ -32,6 +34,9 @@ export interface NotionProjectStory {
   quick_facts?: { key: string; value: string }[];
   // Full block renderer output
   contentBlocks?: ContentBlock[];
+  // Plan + build log (local data only; Notion has no fields for these)
+  plan?: ProjectPlan;
+  updates?: BuildUpdate[];
 }
 
 export interface NotionProject {
@@ -41,7 +46,7 @@ export interface NotionProject {
   tagline: string;
   phase: string;
   algorithm: string;
-  status: 'Complete' | 'In Progress' | 'Private' | 'Archived';
+  status: 'Complete' | 'In Progress' | 'Planned' | 'Private' | 'Archived';
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
   featured: boolean;
   published: boolean;
@@ -108,6 +113,7 @@ function legacyToNotion(p: Project): NotionProject {
     algorithm: p.algorithm,
     status: p.status === 'complete' ? 'Complete'
       : p.status === 'in-progress' ? 'In Progress'
+      : p.status === 'planned' ? 'Planned'
       : p.status === 'private' ? 'Private'
       : 'Archived',
     difficulty: p.difficulty,
@@ -166,14 +172,21 @@ export function useProjects() {
         const data: NotionProject[] = await res.json();
 
         if (!cancelled && data.length > 0) {
-          setProjects(data);
+          // Notion wins on shared slugs; local-only projects (e.g. the
+          // ongoing VLA build) are appended until the CMS holds everything.
+          const notionSlugs = new Set(data.map(p => p.slug));
+          const merged = [
+            ...data,
+            ...projectsData.filter(p => !notionSlugs.has(p.slug)).map(legacyToNotion),
+          ];
+          setProjects(merged);
           setIsFromNotion(true);
-          setCachedProjects(data);
+          setCachedProjects(merged);
           setLoading(false);
           return;
         }
-      } catch (err: any) {
-        console.warn('Notion fetch failed, using fallback data:', err.message);
+      } catch {
+        // Notion unreachable (offline, or local dev without Netlify functions) — use fallback data below.
       }
 
       // 3. Fallback to hardcoded data

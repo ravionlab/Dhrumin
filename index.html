@@ -1,22 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-direction="technical" data-accent="klein">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dhrumin Upadhyay | AI/ML Engineer & Computational Thinker</title>
-    <meta name="description" content="Portfolio of Dhrumin Upadhyay - AI/ML Engineer, Research Builder, and Full-Stack Developer specializing in intelligent systems and scalable AI solutions." />
+    <title>Dhrumin Upadhyay — AI engineer</title>
+    <meta name="description" content="Dhrumin Upadhyay: AI engineer, student and founder of Ravion Lab. Projects and paper notes on edge robotics and agentic infrastructure." />
     <meta name="author" content="Dhrumin Upadhyay" />
+    <meta name="theme-color" content="#FBFBFC" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Theme before first paint: saved choice, else the device setting. Keep in sync with src/lib/theme.ts. -->
+    <script>
+      (function () {
+        var dark = false;
+        try {
+          var saved = localStorage.getItem('theme');
+          dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var bar = document.querySelector('meta[name="theme-color"]');
+        if (bar) bar.setAttribute('content', dark ? '#0B0C10' : '#FBFBFC');
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <meta property="og:title" content="Dhrumin Upadhyay | AI/ML Engineer" />
-    <meta property="og:description" content="AI/ML Engineer, Research Builder, and Full-Stack Developer specializing in intelligent systems and scalable AI solutions." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Barlow+Condensed:wght@600;700&family=Archivo:wght@400..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400..800&family=Unbounded:wght@500..800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <meta property="og:title" content="Dhrumin Upadhyay — AI engineer" />
+    <meta property="og:description" content="Projects and paper notes from an AI engineer heading toward edge robotics and agentic infrastructure." />
     <meta property="og:type" content="website" />
-
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Dhrumin Upadhyay | AI/ML Engineer" />
+    <meta name="twitter:title" content="Dhrumin Upadhyay — AI engineer" />
   </head>
 
   <body>

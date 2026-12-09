@@ -1,11 +1,16 @@
 // ════════════════════════════════════════════════════════════════
-// useProject — Fetches a single project by slug from Notion
-// Falls back to hardcoded data on error.
+// useProject — one project by slug.
+// Renders instantly from what's already known (the cached project
+// list from the homepage, else the local fallback data), then
+// refreshes from Notion in the background. Rendering synchronously
+// is what lets a project card morph straight into its page.
 // ════════════════════════════════════════════════════════════════
 
 import { useState, useEffect } from 'react';
 import { getProjectBySlug as getStaticBySlug, type Project } from '@/data/projectsData';
 import type { NotionProject } from '@/hooks/useProjects';
+
+const CACHE_KEY = 'portfolio_projects_cache';
 
 /** Convert hardcoded Project → NotionProject shape */
 function legacyToNotion(p: Project): NotionProject {
@@ -18,6 +23,7 @@ function legacyToNotion(p: Project): NotionProject {
     algorithm: p.algorithm,
     status: p.status === 'complete' ? 'Complete'
       : p.status === 'in-progress' ? 'In Progress'
+      : p.status === 'planned' ? 'Planned'
       : p.status === 'private' ? 'Private'
       : 'Archived',
     difficulty: p.difficulty,
@@ -37,57 +43,62 @@ function legacyToNotion(p: Project): NotionProject {
     thumbnail_url: undefined,
     has_video: false,
     has_live_demo: false,
-    // Story has the same shape now — pass directly
     story: p.story,
   };
 }
 
+function knownProject(slug: string): NotionProject | null {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const hit = (JSON.parse(raw).projects as NotionProject[]).find((p) => p.slug === slug);
+      if (hit) return hit;
+    }
+  } catch {
+    /* cache missing or unreadable — fall through */
+  }
+  const local = getStaticBySlug(slug);
+  return local ? legacyToNotion(local) : null;
+}
+
 export function useProject(slug: string) {
-  const [project, setProject] = useState<NotionProject | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [project, setProject] = useState<NotionProject | null>(() => knownProject(slug));
+  const [loading, setLoading] = useState(() => !knownProject(slug));
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
+    const known = knownProject(slug);
+    setProject(known);
+    setLoading(!known);
 
-    async function load() {
+    async function refresh() {
       if (!slug) {
         setLoading(false);
         return;
       }
-
-      // Always fetches live — no cache for single project detail
-      // (dev & prod both get fresh Notion data on every page load)
       try {
         const res = await fetch(`/.netlify/functions/getProject?slug=${encodeURIComponent(slug)}`);
         if (res.ok) {
           const data: NotionProject = await res.json();
           if (!cancelled) {
             setProject(data);
-            setLoading(false);
-            return;
+            setError(null);
           }
-        }
-      } catch (err: any) {
-        console.warn('Notion single-project fetch failed, using fallback:', err.message);
-      }
-
-      // 2. Fallback to static data
-      if (!cancelled) {
-        const staticProject = getStaticBySlug(slug);
-        if (staticProject) {
-          setProject(legacyToNotion(staticProject));
-          setError('Using offline data');
-        } else {
-          setProject(null);
+        } else if (!cancelled && !known) {
           setError('Project not found');
         }
-        setLoading(false);
+      } catch {
+        if (!cancelled && !known) setError('Project not found');
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     }
 
-    load();
-    return () => { cancelled = true; };
+    refresh();
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
   return { project, loading, error };
