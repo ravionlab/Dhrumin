@@ -7,7 +7,6 @@ import { profile } from '@/content/site';
 const NAV = [
   { label: 'Work', to: '/#work' },
   { label: 'Research', to: '/#research' },
-  { label: 'Lab', to: '/#lab' },
   { label: 'Contact', to: '/#contact' },
 ];
 

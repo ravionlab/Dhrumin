@@ -7,7 +7,6 @@ import AskConsole from '@/components/site/AskConsole';
 import LiveFeed from '@/components/site/LiveFeed';
 import ProjectCard from '@/components/site/ProjectCard';
 import PaperRow, { PapersEmpty } from '@/components/site/PaperRow';
-import LabSection from '@/components/site/LabSection';
 import CopyEmail from '@/components/site/CopyEmail';
 import NavAnchor from '@/components/site/NavAnchor';
 import { useProjects } from '@/hooks/useProjects';
@@ -188,13 +187,6 @@ const Index = () => {
         </div>
         <p className="mt-8 max-w-[44rem] font-mono text-[15px] leading-relaxed text-ink md:text-[17px]">{vision.goal}</p>
       </Section>
-      </div>
-
-      {/* ── 5 · RAVION LAB ───────────────────────────────────── */}
-      <div className="zone-lab border-t border-rule">
-        <Section id="lab">
-          <LabSection />
-        </Section>
       </div>
 
       {/* ── 6 · EXPERIENCE + TOOLBOX ─────────────────────────── */}

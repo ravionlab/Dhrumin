@@ -99,7 +99,7 @@ export const homeAsk: AskEntry[] = [
     steps: ['→ reading lab overview'],
     answer:
       'His AI implementation lab. The Lab builds prototypes to find out what AI can actually do; the Agency takes what survives into real businesses. Each side feeds the other.',
-    links: [{ label: 'Ravion Lab', href: '/#lab' }],
+    links: [{ label: 'Ravion Lab', href: profile.links.lab }],
   },
 ];
 
