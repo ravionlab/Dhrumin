@@ -17,6 +17,8 @@ export const profile = {
   links: {
     github: 'https://github.com/Dhrumin10',
     x: 'https://x.com/Dhrumin1000',
+    // The old ravionlab.com still shows the retired "Agentic AI Innovation
+    // Studio" copy, so nothing links here until the new site is live.
     lab: 'https://ravionlab.com/',
   },
 };
@@ -95,11 +97,11 @@ export const homeAsk: AskEntry[] = [
   },
   {
     q: 'What is Ravion Lab?',
-    keywords: ['ravion', 'lab', 'agency', 'company', 'startup', 'business', 'founder'],
-    steps: ['→ reading lab overview'],
+    keywords: ['ravion', 'lab', 'agency', 'company', 'startup', 'business', 'founder', 'audit', 'audits', 'consulting', 'services', 'automate'],
+    steps: ['→ reading Ravion Lab'],
     answer:
-      'His AI implementation lab. The Lab builds prototypes to find out what AI can actually do; the Agency takes what survives into real businesses. Each side feeds the other.',
-    links: [{ label: 'Ravion Lab', href: profile.links.lab }],
+      'Ravion Lab is how he works with businesses. He works the way a forward-deployed engineer does: he learns how a team works and which tools it uses, finds where AI actually saves time, then builds that automation. Experiments and write-ups run alongside.',
+    links: [{ label: 'Talk to him', href: '/#contact' }],
   },
 ];
 
@@ -125,7 +127,7 @@ export const experience: ExperienceItem[] = [
     role: 'Founder',
     org: 'Ravion Lab',
     period: '2024 — now',
-    detail: 'AI implementation lab: prototypes in the Lab, real deployments through the Agency.',
+    detail: 'AI audits for businesses: learn how a team works and which tools it uses, then automate the parts AI can actually do.',
   },
   {
     role: 'AI Engineer Intern',

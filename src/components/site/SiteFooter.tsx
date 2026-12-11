@@ -7,7 +7,7 @@ const SiteFooter = () => (
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <a className="hover:text-ink" href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         <a className="hover:text-ink" href={profile.links.x} target="_blank" rel="noopener noreferrer">X</a>
-        <a className="hover:text-ink" href={profile.links.lab} target="_blank" rel="noopener noreferrer">Ravion Lab</a>      </div>
+      </div>
     </div>
   </footer>
 );

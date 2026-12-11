@@ -9,9 +9,8 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "sync:lab": "node scripts/sync-lab-stats.mjs",
     "sync:papers": "node scripts/sync-papers.mjs",
-    "sync": "npm run sync:lab && npm run sync:papers"
+    "sync": "npm run sync:papers"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

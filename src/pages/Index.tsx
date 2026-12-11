@@ -233,9 +233,7 @@ const Index = () => {
             <CopyEmail email={profile.email} />
             <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[13px]">
               <a className="link" href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub →</a>
-              <a className="link" href={profile.links.x} target="_blank" rel="noopener noreferrer">X →</a>
-              <a className="link" href={profile.links.lab} target="_blank" rel="noopener noreferrer">Ravion Lab →</a>
-            </div>
+              <a className="link" href={profile.links.x} target="_blank" rel="noopener noreferrer">X →</a>            </div>
           </div>
         </Section>
       </div>
